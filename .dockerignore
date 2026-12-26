@@ -1,0 +1,17 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+private-src
+.private-notes
+.impeccable
+.github
+docs
+film
+preview
+assets/portrait-options
+assets/work-video
+/*.md
+coverage
+output

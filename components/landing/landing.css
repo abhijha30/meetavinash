@@ -1,0 +1,17 @@
+@import "./landing-base.css";
+@import "./landing-hero.css";
+@import "./landing-services.css";
+@import "./landing-poetry.css";
+@import "./landing-brands.css";
+@import "./landing-work.css";
+@import "./project-index.css";
+@import "./landing-contact.css";
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,56 @@
+export const MARKETING_COPY = {
+  it: {
+    nav: 'Navigazione principale', skip: 'Vai al contenuto', home: 'Home', websites: 'Video & Creative Tech', projects: 'Progetti',
+    book: 'Connettiti su LinkedIn', close: 'Chiudi', calendar: 'Contattami', shortCalendar: 'Contatti', fallback: 'Apri LinkedIn',
+    hero: 'Video editing per GDG Noida e creative tech.',
+    intro: 'Tra trailer per conferenze, motion graphics e progetti web interattivi, trasformo idee tecniche in esperienze visive coinvolgenti per la community.',
+    price: 'Community & Collaborazioni', priceNote: 'Aperto a progetti tech, media creativi e iniziative studentesche.',
+    proof: 'GDG Noida & Storytelling Visivo',
+    proofBody: 'Come volontario di GDG Noida e Design Lead in università, ho curato trailer per eventi, grafiche e produzioni video per avvicinare le persone alla tecnologia.',
+    scopeTitle: 'Di cosa mi occupo',
+    scopes: [
+      ['Video Editing & Trailer', 'Intro animate, reel promozionali e trailer per eventi GDG Noida e community tech.'],
+      ['Design & Visuals', 'Locandine, brochure per workshop AWS e identità visive per eventi campus.'],
+      ['Poesia & Scrittura', 'Autore della raccolta in hindi मनमौजी (Manmauji), tra riflessione e creatività.'],
+    ],
+    processTitle: 'Il mio approccio',
+    process: [
+      ['Curiosità', 'Parto sempre da una domanda concreta e dal desiderio di capire come funziona uno strumento.'],
+      ['Sperimentazione', 'Imparo costruendo prototipi, video e progetti reali condivisi con la community.'],
+      ['Condivisione', 'Trasformo concetti tecnici in storie chiare con cui le persone possano connettersi.'],
+    ],
+    faqTitle: 'Domande frequenti',
+    faqs: [
+      ['Collabori con community tech?', 'Sì — sono attivo con GDG Noida, AWS Student Builder Community e Google Student Ambassador.'],
+      ['Come posso contattarti?', 'Scrivimi via email oppure collegati su LinkedIn per parlare di progetti, eventi o idee.'],
+    ],
+    contactTitle: 'Hai un’idea o un evento in mente?', contactBody: 'Scrivimi per collaborazioni su AI, Cloud, EdTech, community tech o produzione video.', email: 'Preferisci scrivermi via email?',
+  },
+  en: {
+    nav: 'Main navigation', skip: 'Skip to content', home: 'Home', websites: 'Video & Creative Tech', projects: 'Projects',
+    book: 'Connect on LinkedIn', close: 'Close', calendar: 'Get in touch', shortCalendar: 'Connect', fallback: 'Open LinkedIn profile',
+    hero: 'GDG Noida video production & creative tech.',
+    intro: 'From developer conference trailers and motion-graphics intros to interactive web experiences, I combine creative media with technology to connect people.',
+    price: 'Open to Collaborations', priceNote: 'AI, Cloud, EdTech, tech community events, and creative video projects.',
+    proof: 'GDG Noida & Visual Storytelling',
+    proofBody: 'As a GDG Noida volunteer and former Design Lead at ITS Ghaziabad, I produce event trailers, reels, motion graphics, and visual assets for tech gatherings.',
+    scopeTitle: 'Creative Focus Areas',
+    scopes: [
+      ['GDG Noida Video Editing', 'Event trailers, DevFest launch promos, motion intros, and stage visuals.'],
+      ['Workshop & Event Design', 'Six-page brochures, slide decks, and sticker kits for AWS Student Builder workshops.'],
+      ['Hindi Poetry (मनमौजी)', 'Writing Hindi shayari and creative prose alongside my technical journey.'],
+    ],
+    processTitle: 'How I Work',
+    process: [
+      ['Curiosity First', 'Every project begins by exploring a tool or question deeply rather than copying templates.'],
+      ['Learn by Building', 'I test ideas hands-on — shipping prototypes, decks, and edits for real audiences.'],
+      ['Connect Tech & People', 'The goal is always clear communication that helps others engage with technology.'],
+    ],
+    faqTitle: 'Quick Questions',
+    faqs: [
+      ['Are you open to community collaborations?', 'Yes — I actively collaborate through GDG Noida, AWS Student Builder Community, and Google Student Ambassador initiatives.'],
+      ['How can we connect?', 'Send me an email at akjhajk302004@gmail.com or connect directly on LinkedIn.'],
+    ],
+    contactTitle: 'Want to collaborate?', contactBody: 'Reach out anytime about AI, AWS Cloud, EdTech, tech communities, or video production.', email: 'Prefer sending an email?',
+  },
+} as const

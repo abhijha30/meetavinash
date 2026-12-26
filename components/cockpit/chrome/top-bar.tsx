@@ -1,0 +1,98 @@
+'use client'
+
+import Link from 'next/link'
+import CockpitMenu from '@/components/cockpit/chrome/mobile-actions'
+import MusicToggle from '@/components/cockpit/chrome/music-toggle'
+import BrandAvatar from '@/components/shared/brand-avatar'
+import LanguageSwitcher from '@/components/shared/language-switcher'
+import { NAME } from '@/lib/constants/contact'
+import { cvDownloadFilename, cvPdfPath } from '@/lib/constants/site'
+import type { CockpitSection } from '@/lib/data/cockpit-sections'
+import { useT, useUnlock } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n/config'
+
+type Props = {
+  locale: Locale
+  muted: boolean
+  onToggleMusic: () => void
+  onContact: () => void
+  onOpenSection: (section: CockpitSection) => void
+  onMenuChange: (open: boolean) => void
+  onExit: () => void
+}
+
+export default function TopBar({
+  locale,
+  muted,
+  onToggleMusic,
+  onContact,
+  onOpenSection,
+  onMenuChange,
+  onExit,
+}: Props) {
+  const t = useT()
+  const { unlocked } = useUnlock()
+  const identityContent = (
+    <>
+      <BrandAvatar />
+      <span>
+        {NAME}
+        <small>{t('cockpit.flight.playableCv')}</small>
+      </span>
+    </>
+  )
+  return (
+    <header className="flight-header">
+      <button
+        type="button"
+        className="flight-identity flight-identity-button"
+        onClick={onExit}
+        aria-label={t('cockpit.flight.exitToSite')}
+      >
+        {identityContent}
+      </button>
+      <nav
+        className="flight-header-actions"
+        aria-label={t('cockpit.mobile.menu')}
+      >
+        <button type="button" className="flight-exit-button" onClick={onExit}>
+          {t('cockpit.flight.exitToSite')}
+        </button>
+        <Link
+          href={cvPdfPath(locale, unlocked) as `/${string}`}
+          prefetch={false}
+          download
+          onClick={(event) => {
+            event.currentTarget.download = cvDownloadFilename()
+          }}
+          className="flight-desktop-link"
+        >
+          {t('cockpit.mobile.downloadCv')}
+        </Link>
+        <button
+          type="button"
+          className="flight-desktop-link"
+          onClick={onContact}
+        >
+          {t('cockpit.mobile.contact')}
+        </button>
+        <div className="flight-desktop-language">
+          <LanguageSwitcher locale={locale} />
+        </div>
+        <MusicToggle
+          muted={muted}
+          onToggle={onToggleMusic}
+          ariaLabel={t(
+            muted ? 'cockpit.audio.toggleOff' : 'cockpit.audio.toggleOn'
+          )}
+        />
+        <CockpitMenu
+          locale={locale}
+          onOpenSection={onOpenSection}
+          onOpenChange={onMenuChange}
+          onExit={onExit}
+        />
+      </nav>
+    </header>
+  )
+}
