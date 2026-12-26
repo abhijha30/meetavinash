@@ -40,9 +40,7 @@ export function createCues({
       bell(659.25, 0.035, 0.48)
     },
     panel(panel: SoundPanel) {
-      let hz = 440
-      if (panel === 'poetry') hz = 440
-      else if (panel && panel !== 'menu') hz = WORLDS[panel].note
+      const hz = panel && panel !== 'menu' ? WORLDS[panel].note : 440
       play(panel ? hz : 554, 0.029, 0.18, { ui: true })
       play(panel ? hz * 1.5 : 440, 0.017, 0.26, { delay: 0.065, ui: true })
     },
@@ -66,8 +64,8 @@ export function createCues({
         play(74, 0.048, 3.8, { kind: 'triangle', to: 36, attack: 0.18, pan })
         play(240, 0.24, 3.6, { kind: 'noise', to: 88, attack: 0.42, pan })
       } else if (id === 'poetry') {
-        tone(440, 0.036, 0.9, { type: 'sine', attack: 0.14 })
-        tone(659.25, 0.022, 1.1, { type: 'triangle', attack: 0.22 })
+        bell(440, 0.022, 0, pan)
+        bell(659.25, 0.015, 0.24, -pan)
       } else if (id === 'contact') {
         for (const side of [-1, 1])
           play(530, 0.092, 5.2, {
