@@ -97,9 +97,11 @@ export function createAstronaut(
   const offset = new THREE.Vector3()
   const basis = new THREE.Matrix4()
 
-  function prepare(model: THREE.Group, parent: THREE.Object3D = scene) {
+    function prepare(model: THREE.Group, parent: THREE.Object3D = scene) {
     model.scale.setScalar(SCALE)
     const materials = new Map<THREE.MeshStandardMaterial, THREE.NodeMaterial>()
+    const isTouchMobile =
+      window.matchMedia?.('(pointer: coarse)').matches ?? false
     model.traverse((o) => {
       if (
         !(
@@ -110,7 +112,7 @@ export function createAstronaut(
         return
       const source = o.material
       const isShip = parent === scene
-      if (isShip) o.frustumCulled = false
+      o.frustumCulled = false
       let mat = materials.get(source)
       if (!mat) {
         source.envMap = environment
@@ -132,7 +134,10 @@ export function createAstronaut(
           source.name === '09 | Amber laminate'
             ? homeVisor(source)
             : library.fromMaterial(source)
-        if (mat instanceof THREE.MeshPhysicalNodeMaterial)
+        if (
+          mat instanceof THREE.MeshPhysicalNodeMaterial &&
+          (isShip || !isTouchMobile)
+        )
           finishModel(mat, volume)
         if (isShip) mat.vertexNode = gravityVertex
         materials.set(source, mat)
