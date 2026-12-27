@@ -10,7 +10,7 @@ import {
 import { useI18n } from '@/lib/i18n'
 
 const projects = [
-  { id: 'cloud101', href: LINKEDIN_URL, art: 'cloud-101' },
+  { id: 'cloud101', href: 'https://itsugplacement.vercel.app/', art: 'cloud-101' },
   { id: 'gdgNoidaVideo', href: LINKEDIN_URL, art: 'gdg-noida-video' },
   { id: 'gdgDirectory', href: ID_CARDS_REPO_URL, art: 'gdg-noida-directory' },
   { id: 'portfolio', href: PORTFOLIO_REPO_URL, art: 'portfolio-cockpit' },
