@@ -43,7 +43,10 @@ type CreateRendererOptions = {
 
 function shouldForceWebGL(): boolean {
   if (typeof window === 'undefined') return false
-  return new URLSearchParams(window.location.search).get('backend') === 'webgl'
+  if (new URLSearchParams(window.location.search).get('backend') === 'webgl') {
+    return true
+  }
+  return /Android/i.test(navigator.userAgent)
 }
 
 export async function createRenderer({
