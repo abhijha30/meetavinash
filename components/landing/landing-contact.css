@@ -200,3 +200,31 @@
     padding-block: 100px 90px;
   }
 }
+.contact-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.contact-social-icons a {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--landing-line);
+  border-radius: 2px;
+  background: rgba(12, 13, 17, 0.72);
+  color: var(--landing-ink);
+  transition:
+    border-color 180ms ease-out,
+    color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+.contact-social-icons a:hover,
+.contact-social-icons a:focus-visible {
+  border-color: var(--landing-accent);
+  color: var(--landing-accent);
+  background: rgba(255, 107, 53, 0.1);
+}
