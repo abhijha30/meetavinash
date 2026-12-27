@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
   devIndicators: false,
   images: {
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    minimumCacheTTL: 60,
     qualities: [90],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -40,7 +40,10 @@ const nextConfig: NextConfig = {
   headers: async () => [
     {
       source: '/resume/cv-:locale.pdf',
-      headers: [{ key: 'Content-Disposition', value: 'inline' }],
+      headers: [
+        { key: 'Content-Disposition', value: 'inline' },
+        { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+      ],
     },
     {
       source: '/api/:path*',
@@ -83,7 +86,16 @@ const nextConfig: NextConfig = {
       headers: [
         {
           key: 'Cache-Control',
-          value: 'public, max-age=86400, stale-while-revalidate=604800',
+          value: 'public, max-age=0, must-revalidate',
+        },
+      ],
+    },
+    {
+      source: '/blog/images/:path*',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=0, must-revalidate',
         },
       ],
     },
