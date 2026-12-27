@@ -44,8 +44,12 @@ float reveal(vec2 p) {
 }
 vec3 plate(vec2 p, float blend) {
   p = clamp(p, vec2(0.001), vec2(0.999));
-  return mix(texture2D(astronaut, p).rgb,
-    texture2D(portrait, p).rgb, blend);
+  vec4 astro = texture2D(astronaut, p);
+  vec4 person = texture2D(portrait, p);
+  vec3 spaceBg = vec3(0.012, 0.020, 0.035);
+  vec3 astroRgb = mix(spaceBg, astro.rgb, smoothstep(0.04, 0.98, astro.a));
+  vec3 personRgb = mix(spaceBg, person.rgb, smoothstep(0.04, 0.98, person.a));
+  return mix(astroRgb, personRgb, blend);
 }
 float heightMap(vec2 p) {
   return dot(plate(p, progress), vec3(0.2126, 0.7152, 0.0722));
