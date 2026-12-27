@@ -65,6 +65,8 @@ export function createIdentityRenderer(
     gl.STATIC_DRAW
   )
   const position = gl.getAttribLocation(program, 'position')
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   gl.enableVertexAttribArray(position)
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
