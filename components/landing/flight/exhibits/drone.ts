@@ -9,10 +9,10 @@ import {
   type Workshop,
 } from '@/components/landing/flight/kit'
 
-const WIDTH = 2.9
-const DEPTH = 2.5
+const WIDTH = 3.15
+const DEPTH = 1.66
 
-/** Cloud 101: aerial showcase representing AWS cloud fundamentals. */
+/** Student Attendance Management System: aerial showcase with scan-line reveal. */
 export function droneExhibit(workshop: Workshop): Exhibit {
   const { paints, texture } = workshop
   const group = new THREE.Group()
@@ -23,24 +23,30 @@ export function droneExhibit(workshop: Workshop): Exhibit {
   group.add(ground)
   part(ground, block(WIDTH + 0.16, 0.16, DEPTH + 0.16, 0.07), paints.porcelain)
 
-  // The published image holds both frames side by side.
-  const frame = (offset: number) => {
-    const map = texture('/blog/images/cloud-101.jpg', 1920)
-    map.repeat.set(0.497, 1)
-    map.offset.set(offset, 0)
-    const plane = part(
-      ground,
-      new THREE.PlaneGeometry(WIDTH, DEPTH).rotateX(-Math.PI / 2),
-      screenMaterial(map),
-      0,
-      0.083
-    )
-    plane.castShadow = false
-    return { map, plane }
-  }
-  frame(0)
-  const clean = frame(0.503)
-  clean.plane.position.y += 0.004
+  // Dimmed base plate revealed cleanly into full brightness by the orange scanner.
+  const baseMap = texture('/blog/images/cloud-101.jpg', 1920)
+  part(
+    ground,
+    new THREE.PlaneGeometry(WIDTH, DEPTH).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({
+      map: baseMap,
+      color: 0x6b7280,
+      toneMapped: false,
+    }),
+    0,
+    0.083
+  ).castShadow = false
+
+  const cleanMap = texture('/blog/images/cloud-101.jpg', 1920)
+  const cleanPlane = part(
+    ground,
+    new THREE.PlaneGeometry(WIDTH, DEPTH).rotateX(-Math.PI / 2),
+    screenMaterial(cleanMap),
+    0,
+    0.087
+  )
+  cleanPlane.castShadow = false
+
   const scan = part(
     ground,
     new THREE.BoxGeometry(0.035, 0.05, DEPTH + 0.1),
@@ -132,9 +138,10 @@ export function droneExhibit(workshop: Workshop): Exhibit {
     elevation: 0.3,
     update(story, time) {
       const wiped = THREE.MathUtils.clamp((story - 0.12) / 0.72, 0.001, 1)
-      clean.plane.scale.x = wiped
-      clean.plane.position.x = (-WIDTH * (1 - wiped)) / 2
-      clean.map.repeat.x = 0.497 * wiped
+      cleanPlane.scale.x = wiped
+      cleanPlane.position.x = (-WIDTH * (1 - wiped)) / 2
+      cleanMap.repeat.set(wiped, 1)
+      cleanMap.offset.set(0, 0)
       scan.position.x = WIDTH * (wiped - 0.5)
       scan.visible = wiped < 0.995
       drone.position.set(
