@@ -78,6 +78,9 @@ export function createAstronaut(
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   const reduced =
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  const isMobile =
+    (window.matchMedia?.('(pointer: coarse)').matches ?? false) ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
   let disposed = false
   let pilot: ReturnType<typeof pilotModel> | null = null
   let ship: ReturnType<typeof shipModel> | null = null
@@ -97,11 +100,10 @@ export function createAstronaut(
   const offset = new THREE.Vector3()
   const basis = new THREE.Matrix4()
 
-    function prepare(model: THREE.Group, parent: THREE.Object3D = scene) {
+  function prepare(model: THREE.Group, parent: THREE.Object3D = scene) {
     model.scale.setScalar(SCALE)
     const materials = new Map<THREE.MeshStandardMaterial, THREE.NodeMaterial>()
-    const isTouchMobile =
-      window.matchMedia?.('(pointer: coarse)').matches ?? false
+    const skinnedToReplace: THREE.SkinnedMesh[] = []
     model.traverse((o) => {
       if (
         !(
@@ -136,15 +138,35 @@ export function createAstronaut(
             : library.fromMaterial(source)
         if (
           mat instanceof THREE.MeshPhysicalNodeMaterial &&
-          (isShip || !isTouchMobile)
+          (isShip || !isMobile)
         )
           finishModel(mat, volume)
         if (isShip) mat.vertexNode = gravityVertex
         materials.set(source, mat)
       }
       o.material = mat
+      if (isMobile && !isShip && o instanceof THREE.SkinnedMesh) {
+        skinnedToReplace.push(o)
+      }
     })
     for (const original of materials.keys()) original.dispose()
+    if (skinnedToReplace.length > 0) {
+      const skeletons = new Set<THREE.Skeleton>()
+      for (const sm of skinnedToReplace) {
+        skeletons.add(sm.skeleton)
+        sm.geometry.deleteAttribute('skinIndex')
+        sm.geometry.deleteAttribute('skinWeight')
+        const mesh = new THREE.Mesh(sm.geometry, sm.material)
+        mesh.name = sm.name
+        mesh.position.copy(sm.position)
+        mesh.quaternion.copy(sm.quaternion)
+        mesh.scale.copy(sm.scale)
+        mesh.frustumCulled = false
+        sm.parent?.add(mesh)
+        sm.parent?.remove(sm)
+      }
+      for (const skeleton of skeletons) skeleton.dispose()
+    }
     parent.add(model)
   }
 
@@ -305,6 +327,7 @@ export function createAstronaut(
       }
       if (!pilot) return
       const suit = pilot.model
+      suit.visible = !(isMobile && aboard)
       let recovery = 0
       const duration = stunDuration(player)
       if (aboard && ship) {
